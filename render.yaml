@@ -1,0 +1,37 @@
+services:
+  # The API Service
+  - type: web
+    name: hushchain-api
+    env: node
+    buildCommand: npm install && npm run build --workspace=@hushchain/api
+    startCommand: node packages/api/dist/index.js
+    plan: free
+    healthCheckPath: /api/stats
+    envVars:
+      - key: PORT
+        value: 4000
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: RPC_URL
+        sync: false
+      - key: RPC_WS_URL
+        sync: false
+
+  # The Indexer Service (Background Worker)
+  - type: worker
+    name: hushchain-indexer
+    env: node
+    buildCommand: npm install && npm run build --workspace=@hushchain/indexer
+    startCommand: node packages/indexer/dist/index.js
+    plan: starter
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: RPC_URL
+        sync: false
+      - key: RPC_WS_URL
+        sync: false

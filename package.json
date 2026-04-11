@@ -1,0 +1,21 @@
+{
+  "name": "hushchain-explorer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-grade block explorer for Hush Chain",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:indexer": "npm run dev --workspace=@hushchain/indexer",
+    "dev:api": "npm run dev --workspace=@hushchain/api",
+    "dev:frontend": "npm run dev --workspace=@hushchain/frontend",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.4"
+  }
+}
