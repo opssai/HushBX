@@ -36,30 +36,39 @@ A production-grade, NTL-level block explorer for the **Hush Chain** blockchain. 
 | **Database** | PostgreSQL, Drizzle ORM |
 | **Cache** | Redis |
 | **Frontend** | Next.js 14 (App Router), Tailwind CSS, SWR, Lucide |
-| **Infra** | Docker Compose |
+| **Infra** | Render (API & Indexer), Vercel (Frontend), Neon (PostgreSQL), Upstash (Redis) |
 
 ## Prerequisites
 
 - Node.js 18+
-- Docker & Docker Compose
-- 4GB+ RAM (recommended for monorepo build)
+- PostgreSQL (e.g., [Neon](https://neon.tech) or a local Postgres instance)
+- Redis (e.g., [Upstash](https://upstash.com) or a local Redis instance)
 
-## Quick Start
+## Quick Start (Local Development)
 
-1. **Clone the repository**
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
 2. **Setup environment**
    ```bash
    cp .env.example .env
    ```
-3. **Start with Docker**
+3. **Apply the database schema**
+   Run `db/migrations/0001_initial.sql` against your PostgreSQL database.
+4. **Start the services** (in separate terminals)
    ```bash
-   docker compose up --build
+   npm run dev:indexer
+   npm run dev:api
+   npm run dev:frontend
    ```
-4. **Access the services**
+5. **Access the services**
    - Frontend: [http://localhost:3000](http://localhost:3000)
    - API: [http://localhost:4000](http://localhost:4000)
-   - Postgres: `localhost:5432`
-   - Redis: `localhost:6379`
+
+## Cloud Deployment
+
+For deploying the monorepo to **Render** (via `render.yaml`), **Vercel**, **Neon**, and **Upstash**, see **[DEPLOYMENT.md](./DEPLOYMENT.md)**.
 
 ## Environment Variables
 
@@ -93,4 +102,4 @@ Each token page shows 24h transfer volume calculated via a high-performance Post
 Common addresses (faucets, governors) are labeled via `packages/frontend/src/config/labels.json`. To add a label, simply append the address and name to the JSON file.
 
 ## License
-MIT - HushChain Explorer Team
+MIT — see [LICENSE](./LICENSE).
